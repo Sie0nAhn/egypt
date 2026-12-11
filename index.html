@@ -22,7 +22,7 @@ const dec=async buf=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k
 let html;try{const r=await fetch("app.enc",{cache:"no-cache"});html=new TextDecoder().decode(await dec(await r.arrayBuffer()));}
 catch(e){ask("열 수 없어요. 링크가 바뀌었거나 인터넷 연결을 확인해 주세요.");return;}
 try{localStorage.setItem("egk",k);}catch(e){}
-window.__decImg=async src=>{const r=await fetch(src.replace(/\.jpg$/,".enc"));const d=await dec(await r.arrayBuffer());return URL.createObjectURL(new Blob([d],{type:"image/jpeg"}));};
+window.__decImg=async src=>{const r=await fetch(src.replace(/\.jpg$/,".enc"));const d=await dec(await r.arrayBuffer());return URL.createObjectURL(new Blob([d],{type:"image/jpeg"}));};window.__decAudio=async src=>{const r=await fetch(src.replace(/\.mp3$/,".enc"));const d=await dec(await r.arrayBuffer());return URL.createObjectURL(new Blob([d],{type:"audio/mpeg"}));};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 const doc=new DOMParser().parseFromString(html,"text/html");
 for(const a of doc.documentElement.attributes)document.documentElement.setAttribute(a.name,a.value);
